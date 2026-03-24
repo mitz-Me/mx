@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FUAD HASAN | Creative Universe</title>
+    <style>
+        :root {
+            --rainbow-1: #FF4D4D;
+            --rainbow-2: #FF9E4D;
+            --rainbow-3: #FFD84D;
+            --rainbow-4: #4DFF4D;
+            --rainbow-5: #4DD8FF;
+            --rainbow-6: #4D4DFF;
+            --rainbow-7: #D84DFF;
+            --dark: #111111;
+            --light: #F5F5F5;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Neue', cursive, sans-serif;
+        }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+            cursor: none;
+        }
+        
+        /* Magic Sparkle Background */
+        .sparkle-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            animation: float linear infinite;
+        }
+        
+        @keyframes float {
+            to { transform: translateY(-100vh) rotate(360deg); }
+        }
+        
+        /* Bouncy Header */
+        header {
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .name-title {
+            font-size: 5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, 
+                var(--rainbow-1), var(--rainbow-2), var(--rainbow-3), 
+                var(--rainbow-4), var(--rainbow-5), var(--rainbow-6), 
+                var(--rainbow-7));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 300% 300%;
+            animation: rainbow 8s ease infinite;
+            text-shadow: 0 0 20px rgba(255,255,255,0.3);
+            display: inline-block;
+        }
+        
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .tagline {
+            font-size: 1.8rem;
+            opacity: 0.9;
+            transform: rotate(-2deg);
+            display: inline-block;
+            animation: bounce 2s ease infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: rotate(-2deg) translateY(0); }
+            50% { transform: rotate(-2deg) translateY(-10px); }
+        }
+        
+        /* Playful Navigation */
+        .creative-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding: 1.5rem;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-button {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(45deg, var(--rainbow-3), var(--rainbow-5));
+            color: var(--dark);
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        }
+        
+        .nav-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .nav-button:hover::before {
+            left: 100%;
+        }
+        
+        /* Main Content Sections */
+        section {
+            padding: 4rem 10%;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--rainbow-5);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, transparent, var(--rainbow-4), transparent);
+            border-radius: 5px;
+        }
+        
+        /* About Section with Floating Thoughts */
+        #about {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .thought-bubble {
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 30px;
+            padding: 2rem;
+            margin: 1rem 0;
+            max-width: 700px;
+            position: relative;
+            backdrop-filter: blur(5px);
+            border: 2px dashed var(--rainbow-3);
+            transform: rotate(var(--rotation));
+            transition: transform 0.3s ease;
+        }
+        
+        .thought-bubble:hover {
+            transform: rotate(0deg) scale(1.05);
+            background-color: rgba(255,255,255,0.2);
+        }
+        
+        .thought-bubble:nth-child(odd) {
+            align-self: flex-start;
+            --rotation: -3deg;
+        }
+        
+        .thought-bubble:nth-child(even) {
+            align-self: flex-end;
+            --rotation: 3deg;
+        }
+        
+        /* Video Gallery Section - আপনার ৩টি ভিডিওর জন্য */
+        .video-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .video-card {
+            background: rgba(0,0,0,0.3);
+            border: 3px solid transparent;
+            border-image: linear-gradient(45deg, var(--rainbow-1), var(--rainbow-3), var(--rainbow-5), var(--rainbow-7));
+            border-image-slice: 1;
+            border-radius: 20px;
+            padding: 1rem;
+            transition: all 0.3s ease;
+            max-width: 380px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .video-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 30px rgba(77, 216, 255, 0.3);
+        }
+        
+        .video-container {
+            width: 100%;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        video {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+        
+        .video-card:hover video {
+            transform: scale(1.02);
+        }
+        
+        .video-title {
+            font-size: 1.3rem;
+            color: var(--rainbow-3);
+            margin: 1rem 0 0.5rem;
+            text-align: center;
+        }
+        
+        .video-description {
+            color: var(--light);
+            opacity: 0.8;
+            text-align: center;
+            font-size: 0.95rem;
+            padding: 0 0.5rem;
+        }
+        
+        /* Custom video controls */
+        video::-webkit-media-controls {
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 0 0 15px 15px;
+        }
+        
+        video::-webkit-media-controls-play-button {
+            color: var(--rainbow-3);
+        }
+        
+        video::-webkit-media-controls-volume-slider {
+            background-color: var(--rainbow-5);
+        }
+        
+        video::-webkit-media-controls-timeline {
+            background-color: var(--rainbow-4);
+        }
+        
+        /* Idea Generator Section */
+        #ideas {
+            text-align: center;
+        }
+        
+        .idea-machine {
+            background-color: rgba(0,0,0,0.3);
+            border: 3px solid var(--rainbow-4);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 600px;
+            margin: 2rem auto;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .idea-machine::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                transparent,
+                rgba(77, 255, 77, 0.1),
+                transparent
+            );
+            transform: rotate(45deg);
+            animation: shine 3s linear infinite;
+        }
+        
+        @keyframes shine {
+            to { transform: rotate(45deg) translate(0, 100%); }
+        }
+        
+        #ideaDisplay {
+            font-size: 1.8rem;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            padding: 1rem;
+        }
+        
+        #generateIdea {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(45deg, var(--rainbow-1), var(--rainbow-7));
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 77, 77, 0.4);
+        }
+        
+        #generateIdea:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 77, 77, 0.6);
+        }
+        
+        /* Whimsical Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem 2rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            position: relative;
+        }
+        
+        .footer-text {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: var(--light);
+        }
+        
+        .social-icon:hover {
+            transform: scale(1.2) rotate(15deg);
+            background-color: var(--rainbow-3);
+            color: var(--dark);
+        }
+        
+        .copyright {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        /* Custom Cursor */
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--rainbow-5);
+            mix-blend-mode: difference;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease;
+        }
+        
+        .cursor-trail {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--rainbow-7);
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: transform 0.3s ease, width 0.3s ease, height 0.3s ease;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .name-title {
+                font-size: 3rem;
+            }
+            
+            .tagline {
+                font-size: 1.3rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .thought-bubble {
+                padding: 1.5rem;
+            }
+            
+            section {
+                padding: 3rem 5%;
+            }
+            
+            .video-card {
+                max-width: 100%;
+            }
+        }
+        
+        /* Animation for new ideas */
+        @keyframes rainbowFlash {
+            0% { background-color: transparent; }
+            50% { background-color: rgba(255, 77, 77, 0.2); }
+            100% { background-color: transparent; }
+        }
+        
+        @keyframes titleEntrance {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sparkle Background -->
+    <div class="sparkle-container" id="sparkleContainer"></div>
+    
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+    <div class="cursor-trail"></div>
+    
+    <!-- Playful Header -->
+    <header>
+        <h1 class="name-title">FUAD HASAN</h1>
+        <p class="tagline">একটি ভুল সারা জীবণের কান্না</p>
+    </header>
+    
+    <!-- Creative Navigation -->
+    <nav class="creative-nav">
+        <button class="nav-button" data-section="about">About Myself</button>
+        <button class="nav-button" data-section="videos">Video Gallery</button>
+        
+    </nav>
+    
+    <!-- Main Content -->
+    <main>
+        <!-- About Section -->
+        <section id="about">
+            <h2 class="section-title">Who Am I?</h2>
+            
+            <div class="thought-bubble">
+                <h3 style="color: var(--rainbow-1); margin-bottom: 1rem;">🌌 Me...</h3>
+                <p>I'm Fuad Hasan -মা-বাবার বেকার সন্তান.</p>
+            </div>
+            
+            <div class="thought-bubble">
+                <h3 style="color: var(--rainbow-3); margin-bottom: 1rem;">🎨 My Mediums</h3>
+                <p>ঝগড়া নয় শান্তিতে বিশ্বাসী-No rush--Only push</p>
+            </div>
+            
+            <div class="thought-bubble">
+                <h3 style="color: var(--rainbow-5); margin-bottom: 1rem;">🚀 My Mission</h3>
+                <p>হাত আছে যত দিন মেরে যান তত দিন-
+				   মানে মশা</p>
+            </div>
+			  
+        </section>
+        
+        <!-- Video Gallery Section - আপনার ৩টি ভিডিও -->
+        <section id="videos">
+            <h2 class="section-title">My Creative Videos</h2>
+            
+            <div class="video-gallery">
+                <!-- ভিডিও ১ -->
+                <div class="video-card">
+                    <div class="video-container">
+                        <video controls>
+                            <source src="video2.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <h3 class="video-title"></h3>
+                    <p class="video-description">regeon 79(FRANCE TOP 1) </p>
+                </div>
+                
+                <!-- ভিডিও ২ -->
+                <div class="video-card">
+                    <div class="video-container">
+                        <video controls>
+                            <source src="video1.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <h3 class="video-title"></h3>
+                    <p class="video-description">ভি ব্যাচ প্লেয়ার VS only push</p>
+            </div>
+        </section>
+        
+       
+    </main>
+    
+    <!-- Fun Footer -->
+    <footer>
+        
+        
+        <p class="copyright">© <span id="currentYear"></span> FUAD HASAN | All Imaginations</p>
+    </footer>
+    
+    <script>
+        // Create sparkle background
+        const sparkleContainer = document.getElementById('sparkleContainer');
+        const colors = [
+            '#FF4D4D', '#FF9E4D', '#FFD84D', 
+            '#4DFF4D', '#4DD8FF', '#4D4DFF', 
+            '#D84DFF'
+        ];
+        
+        for (let i = 0; i < 100; i++) {
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            
+            // Random properties
+            const size = Math.random() * 6 + 2;
+            const posX = Math.random() * 100;
+            const posY = Math.random() * 100 + 100;
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            const duration = Math.random() * 20 + 10;
+            const delay = Math.random() * 5;
+            
+            sparkle.style.width = `${size}px`;
+            sparkle.style.height = `${size}px`;
+            sparkle.style.left = `${posX}%`;
+            sparkle.style.top = `${posY}%`;
+            sparkle.style.backgroundColor = color;
+            sparkle.style.animationDuration = `${duration}s`;
+            sparkle.style.animationDelay = `${delay}s`;
+            
+            sparkleContainer.appendChild(sparkle);
+        }
+        
+        // Custom cursor
+        const cursor = document.querySelector('.custom-cursor');
+        const cursorTrail = document.querySelector('.cursor-trail');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            setTimeout(() => {
+                cursorTrail.style.left = e.clientX + 'px';
+                cursorTrail.style.top = e.clientY + 'px';
+            }, 100);
+        });
+        
+        // Interactive cursor effects
+        const interactiveElements = document.querySelectorAll('button, a, .thought-bubble, .video-card');
+        
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(2)';
+                cursorTrail.style.width = '30px';
+                cursorTrail.style.height = '30px';
+            });
+            
+            el.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+                cursorTrail.style.width = '40px';
+                cursorTrail.style.height = '40px';
+            });
+        });
+        
+        // Smooth scrolling for navigation
+        document.querySelectorAll('.nav-button').forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                const sectionId = button.getAttribute('data-section');
+                document.getElementById(sectionId).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Set current year
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // Idea Generator
+        const ideaDisplay = document.getElementById('ideaDisplay');
+        const generateIdeaBtn = document.getElementById('generateIdea');
+        
+        const creativeAdjectives = [
+            "Interactive", "Surreal", "Kinetic", "Generative", "Immersive", 
+            "Experimental", "Psychedelic", "Abstract", "Dynamic", "Participatory",
+            "Whimsical", "Dreamlike", "Futuristic", "Retro", "Minimalist"
+        ];
+        
+        const creativeNouns = [
+            "installation", "experience", "digital canvas", "web experiment", 
+            "conceptual piece", "interactive story", "visual symphony", 
+            "algorithmic art", "virtual playground", "mixed reality journey",
+            "sound sculpture", "light painting", "digital dreamscape"
+        ];
+        
+        const creativeVerbs = [
+            "that responds to", "that transforms with", "that visualizes", 
+            "that reimagines", "that plays with", "that challenges", 
+            "that evolves through", "that dances with", "that reacts to", 
+            "that communicates through", "that dreams about", "that explores"
+        ];
+        
+        const creativeElements = [
+            "human emotions", "sound frequencies", "weather patterns", 
+            "social media data", "body movements", "urban environments", 
+            "natural phenomena", "mathematical concepts", "cultural trends", 
+            "cosmic events", "childhood memories", "future possibilities",
+            "ancient wisdom", "digital consciousness"
+        ];
+        
+        function generateIdea() {
+            const adj = creativeAdjectives[Math.floor(Math.random() * creativeAdjectives.length)];
+            const noun = creativeNouns[Math.floor(Math.random() * creativeNouns.length)];
+            const verb = creativeVerbs[Math.floor(Math.random() * creativeVerbs.length)];
+            const element = creativeElements[Math.floor(Math.random() * creativeElements.length)];
+            
+            return `✨ ${adj} ${noun} ${verb} ${element}. ✨`;
+        }
+        
+        generateIdeaBtn.addEventListener('click', () => {
+            ideaDisplay.textContent = generateIdea();
+            
+            // Add rainbow flash effect
+            ideaDisplay.style.animation = 'none';
+            void ideaDisplay.offsetWidth; // Trigger reflow
+            ideaDisplay.style.animation = 'rainbowFlash 1s';
+        });
+        
+        // Add animation to section titles when they come into view
+        const sectionTitles = document.querySelectorAll('.section-title');
+        
+        function checkScroll() {
+            sectionTitles.forEach(title => {
+                const titlePosition = title.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.3;
+                
+                if (titlePosition < screenPosition) {
+                    title.style.animation = 'titleEntrance 1s forwards';
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', checkScroll);
+        window.addEventListener('load', checkScroll);
+    </script>
+</body>
+</html>
